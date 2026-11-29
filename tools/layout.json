@@ -1,0 +1,244 @@
+{
+ "ROW": {
+  "discount_rate_annual": 7,
+  "engineers": 8,
+  "cost_per_engineer": 9,
+  "affected_share": 12,
+  "speedup": 13,
+  "value_conversion": 14,
+  "adoption_max": 15,
+  "ramp_months": 16,
+  "tokens_per_user": 17,
+  "token_price_trend": 18,
+  "seat_price": 19,
+  "dip_share": 20,
+  "dip_months": 21,
+  "extra_margin": 22,
+  "extra_margin_lag": 23,
+  "tickets": 26,
+  "deflection": 27,
+  "cost_per_ticket": 28,
+  "ai_cost_per_ticket": 29,
+  "infra_one_time": 32,
+  "infra_monthly": 33,
+  "implementation": 34,
+  "training_per_engineer": 35,
+  "evals_observability": 36,
+  "security_one_time": 37,
+  "security_monthly": 38,
+  "ops_fte": 39,
+  "maint_days_y1": 42,
+  "maint_days_later": 43,
+  "workdays_per_month": 44,
+  "maint_tax": 45,
+  "incident_cost_delta": 46,
+  "extra_leavers": 47,
+  "replacement_cost": 48,
+  "discount_rate_monthly": 51,
+  "maint_fte_per_day": 52,
+  "freed_share_peak": 53,
+  "team_speedup_peak": 54
+ },
+ "RES": {
+  "npv": 6,
+  "npv_check": 7,
+  "pv_costs": 8,
+  "pv_benefits": 9,
+  "pv_side": 10,
+  "npv_no_side": 11,
+  "roi": 12,
+  "irr": 13,
+  "payback": 14,
+  "disc_payback": 15,
+  "cum_end": 16,
+  "pv_tokens": 17,
+  "breakeven_token": 18,
+  "pv_capacity": 19,
+  "pv_maint": 20,
+  "pv_maint_unit": 21,
+  "tokens_total": 22,
+  "freed_fte_peak": 23,
+  "maint_fte_end": 24
+ },
+ "R0": 6,
+ "RL": 41,
+ "CF": {
+  "p": {
+   "Costs": "C",
+   "Benefits": "D",
+   "Side effects": "E",
+   "Net cash flow": "F",
+   "Discount factor": "G",
+   "Discounted CF": "H",
+   "Cumulative CF": "I",
+   "Cumulative DCF": "J",
+   "Payback flag": "K",
+   "Disc. payback flag": "L"
+  },
+  "b": {
+   "Costs": "N",
+   "Benefits": "O",
+   "Side effects": "P",
+   "Net cash flow": "Q",
+   "Discount factor": "R",
+   "Discounted CF": "S",
+   "Cumulative CF": "T",
+   "Cumulative DCF": "U",
+   "Payback flag": "V",
+   "Disc. payback flag": "W"
+  },
+  "o": {
+   "Costs": "Y",
+   "Benefits": "Z",
+   "Side effects": "AA",
+   "Net cash flow": "AB",
+   "Discount factor": "AC",
+   "Discounted CF": "AD",
+   "Cumulative CF": "AE",
+   "Cumulative DCF": "AF",
+   "Payback flag": "AG",
+   "Disc. payback flag": "AH"
+  }
+ },
+ "COST": {
+  "p": {
+   "Tokens: dev agents": "C",
+   "Seats / licenses": "D",
+   "Tokens: support assistant": "E",
+   "Infrastructure": "F",
+   "Implementation": "G",
+   "Training": "H",
+   "Evals & observability": "I",
+   "Security & compliance": "J",
+   "Platform operation (people)": "K",
+   "Rollout productivity dip": "L",
+   "Total costs": "M"
+  },
+  "b": {
+   "Tokens: dev agents": "O",
+   "Seats / licenses": "P",
+   "Tokens: support assistant": "Q",
+   "Infrastructure": "R",
+   "Implementation": "S",
+   "Training": "T",
+   "Evals & observability": "U",
+   "Security & compliance": "V",
+   "Platform operation (people)": "W",
+   "Rollout productivity dip": "X",
+   "Total costs": "Y"
+  },
+  "o": {
+   "Tokens: dev agents": "AA",
+   "Seats / licenses": "AB",
+   "Tokens: support assistant": "AC",
+   "Infrastructure": "AD",
+   "Implementation": "AE",
+   "Training": "AF",
+   "Evals & observability": "AG",
+   "Security & compliance": "AH",
+   "Platform operation (people)": "AI",
+   "Rollout productivity dip": "AJ",
+   "Total costs": "AK"
+  }
+ },
+ "BEN": {
+  "p": {
+   "Freed capacity, FTE": "C",
+   "Freed capacity value": "D",
+   "Support: tickets resolved by AI": "E",
+   "Extra margin (proxy-checked)": "F",
+   "Total benefits": "G"
+  },
+  "b": {
+   "Freed capacity, FTE": "I",
+   "Freed capacity value": "J",
+   "Support: tickets resolved by AI": "K",
+   "Extra margin (proxy-checked)": "L",
+   "Total benefits": "M"
+  },
+  "o": {
+   "Freed capacity, FTE": "O",
+   "Freed capacity value": "P",
+   "Support: tickets resolved by AI": "Q",
+   "Extra margin (proxy-checked)": "R",
+   "Total benefits": "S"
+  }
+ },
+ "SIDE": {
+  "p": {
+   "AI-assisted output, dev-months": "C",
+   "Output stock, last 12 months": "D",
+   "Output stock, older": "E",
+   "Maintenance before tax, FTE": "F",
+   "Extra maintenance, FTE": "G",
+   "Maintenance tax cost": "H",
+   "Incidents & rework": "I",
+   "Attrition (burnout)": "J",
+   "Total side effects": "K"
+  },
+  "b": {
+   "AI-assisted output, dev-months": "M",
+   "Output stock, last 12 months": "N",
+   "Output stock, older": "O",
+   "Maintenance before tax, FTE": "P",
+   "Extra maintenance, FTE": "Q",
+   "Maintenance tax cost": "R",
+   "Incidents & rework": "S",
+   "Attrition (burnout)": "T",
+   "Total side effects": "U"
+  },
+  "o": {
+   "AI-assisted output, dev-months": "W",
+   "Output stock, last 12 months": "X",
+   "Output stock, older": "Y",
+   "Maintenance before tax, FTE": "Z",
+   "Extra maintenance, FTE": "AA",
+   "Maintenance tax cost": "AB",
+   "Incidents & rework": "AC",
+   "Attrition (burnout)": "AD",
+   "Total side effects": "AE"
+  }
+ },
+ "QCOL": {
+  "p": [
+   "AL",
+   "AM"
+  ],
+  "b": [
+   "AN",
+   "AO"
+  ],
+  "o": [
+   "AP",
+   "AQ"
+  ]
+ },
+ "qc": 37,
+ "SENS": {
+  "t1": [
+   6,
+   2,
+   6,
+   6
+  ],
+  "t2": 17,
+  "t3": 27,
+  "t4": 38
+ },
+ "speeds": [
+  1.0,
+  1.1,
+  1.2,
+  1.4,
+  1.6,
+  2.0
+ ],
+ "prices": [
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ]
+}

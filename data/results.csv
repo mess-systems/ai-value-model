@@ -1,0 +1,20 @@
+Metric,Метрика (RU),Pessimistic,Base,Optimistic,Formula / note
+NPV,Чистая приведённая стоимость (NPV),-3109305.383158,51963.48205,3277539.510226,"NPV(monthly rate, net cash flow months 1..N); end-of-month convention"
+NPV check (sum of discounted CF),Проверка NPV (сумма дисконтированных потоков),-3109305.383158,51963.48205,3277539.510226,Must equal NPV
+PV of costs,Приведённые затраты,2152618.565871,1368822.786992,1007424.777129,
+PV of benefits,Приведённые выгоды,230292.088455,1804334.805693,3862189.46156,
+PV of side effects,Приведённые побочные эффекты,1186978.905742,383548.536651,-422774.825794,Negative = AI reduces maintenance cost
+NPV if side effects are ignored,NPV без учёта побочных эффектов,-1922326.477416,435512.018701,2854764.684431,Shows how much the side effects change the answer
+ROI = NPV / PV of costs,ROI = NPV / приведённые затраты,-1.444429,0.037962,3.253384,"Return per dollar of AI costs, after side effects, in present value"
+"IRR, annualized","IRR, годовая",n/a,0.275167,71.358817,n/a when cash flow never turns positive
+Payback month (undiscounted),Месяц окупаемости (без дисконта),not in horizon,25,5,First month when cumulative cash flow becomes >= 0
+Discounted payback month,Месяц окупаемости (с дисконтом),not in horizon,28,5,
+Cumulative cash flow at horizon end,Накопленный поток на конец горизонта,-3749760.820686,110009.52381,4009778.511264,"If payback exists but this is negative, the maintenance tax overtook the gain"
+PV of token spend (dev + support),Приведённые расходы на токены,1376983.734624,683703.697974,355902.470464,
+Break-even token price multiplier,"Множитель цены токенов, при котором NPV = 0",-1.258055,1.076003,10.209095,Token prices can rise this many times before NPV hits zero (below 1: prices must fall; below 0: NPV stays negative even with free tokens)
+PV of freed capacity value,Приведённая ценность высвобождённой ёмкости,156097.566233,1378898.214402,2912932.802495,Used by Sensitivity
+PV of maintenance tax,Приведённый налог на сопровождение,902614.91694,277065.801209,-422774.825794,Used by Sensitivity
+PV of maintenance before tax (cost of all maintenance of AI-assisted output),Приведённая стоимость сопровождения результата с AI до налога,3008716.389799,5541316.024181,8455496.515889,PV of maintenance tax = maintenance tax x this
+"Total token spend, undiscounted","Расходы на токены за горизонт, без дисконта",1688818.483024,820080,417605.060164,
+"Freed capacity at peak, FTE","Высвобождённая ёмкость на пике, FTE",1.636364,6.857143,12,
+"Extra maintenance at horizon end, FTE","Доп. сопровождение на конец горизонта, FTE",5.067857,1.483333,-2.19375,Compare with freed capacity

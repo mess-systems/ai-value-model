@@ -1,0 +1,70 @@
+# mess.systems AI value model: assumptions (EXAMPLE DATA)
+# Example company: mess.systems, a fictional software company that builds and
+# sells x, a SaaS product. The company and all numbers are invented for
+# illustration only. Replace them with your own estimates and measurements.
+# Scenarios: p = pessimistic, b = base (best guess), o = optimistic.
+meta:
+  template: mess.systems AI value model
+  version: 0.1.0-draft
+  example_data: true
+  company: mess.systems (fictional software company, example data)
+  currency: USD
+  period: month
+  horizon_months: 36
+  scenarios: [p, b, o]
+groups:
+  - id: general
+    label_en: General
+    label_ru: Общие
+  - id: dev
+    label_en: Software development (AI agents and assistants)
+    label_ru: Разработка (AI-агенты и ассистенты)
+  - id: ops
+    label_en: Business process (AI support assistant)
+    label_ru: Бизнес-процесс (AI-ассистент поддержки)
+  - id: cost
+    label_en: Platform and adoption costs
+    label_ru: Платформа и внедрение
+  - id: side
+    label_en: Side effects
+    label_ru: Побочные эффекты
+inputs:
+  # general
+  - {id: discount_rate_annual, group: general, unit: "%/year", p: 0.12, b: 0.12, o: 0.12, en: "Annual discount rate (hurdle rate from Finance)", ru: "Годовая ставка дисконтирования (барьерная ставка от финансов)", note: "Ask Finance for WACC or hurdle rate. Reference: Damodaran, cost of capital by industry, Jan 2026"}
+  - {id: engineers, group: general, unit: people, p: 60, b: 60, o: 60, en: "Engineers in scope", ru: "Инженеров в охвате инициативы"}
+  - {id: cost_per_engineer, group: general, unit: "USD/month", p: 12000, b: 12000, o: 12000, en: "Fully loaded cost per engineer", ru: "Полная стоимость инженера (ФОТ, налоги, рабочее место)"}
+  # dev
+  - {id: affected_share, group: dev, unit: share, p: 0.5, b: 0.5, o: 0.5, en: "Share of engineering time on work AI speeds up", ru: "Доля времени на работу, которую AI ускоряет", note: "Shore part 2: 2x on coding at 50% of time gives 1.33x"}
+  - {id: speedup, group: dev, unit: x, p: 1.1, b: 1.4, o: 1.8, en: "Measured speed multiplier on affected work", ru: "Измеренный множитель скорости на затронутой работе", note: "Replace with a randomized within-subject trial result. METR 2025: 0.84x (19% slower); METR 2026 raw: time 4% to 18% shorter (about 1.04x to 1.22x), weak evidence by METR itself"}
+  - {id: value_conversion, group: dev, unit: share, p: 0.3, b: 0.6, o: 0.7, en: "Share of freed capacity that becomes valuable work", ru: "Доля высвобождённой ёмкости, которая становится ценной работой", note: "Bottlenecks elsewhere in the value stream eat the rest"}
+  - {id: adoption_max, group: dev, unit: share, p: 0.6, b: 0.8, o: 0.9, en: "Peak adoption (share of engineers actively using)", ru: "Пиковый охват (доля активных пользователей)"}
+  - {id: ramp_months, group: dev, unit: months, p: 9, b: 6, o: 4, en: "Months to reach peak adoption", ru: "Месяцев до пикового охвата"}
+  - {id: tokens_per_user, group: dev, unit: "USD/month", p: 1000, b: 500, o: 300, en: "Token spend per active engineer at today's prices", ru: "Расход на токены на активного инженера по текущим ценам"}
+  - {id: token_price_trend, group: dev, unit: "%/year", p: 0.25, b: 0.0, o: -0.2, en: "Token price change per year", ru: "Изменение цены токенов за год", note: "Shore: subsidies may end, competition may lower prices; model both"}
+  - {id: seat_price, group: dev, unit: "USD/month", p: 40, b: 40, o: 40, en: "License or seat per active engineer", ru: "Лицензия (seat) на активного инженера"}
+  - {id: dip_share, group: dev, unit: share, p: 0.10, b: 0.05, o: 0.03, en: "Productivity dip during rollout", ru: "Падение продуктивности на время внедрения"}
+  - {id: dip_months, group: dev, unit: months, p: 3, b: 3, o: 3, en: "Months of productivity dip", ru: "Длительность падения, месяцев"}
+  - {id: extra_margin, group: dev, unit: "USD/month", p: 0, b: 10000, o: 25000, en: "Extra gross margin from faster delivery (proxy-checked)", ru: "Доп. валовая маржа от ускорения поставки (проверяется proxy-метрикой)", note: "Count only margin that would not happen without AI; do not double count with freed capacity"}
+  - {id: extra_margin_lag, group: dev, unit: months, p: 12, b: 12, o: 9, en: "Lag before extra margin starts", ru: "Задержка до появления маржи, месяцев"}
+  # ops
+  - {id: tickets, group: ops, unit: "tickets/month", p: 8000, b: 8000, o: 8000, en: "Support tickets per month", ru: "Обращений в поддержку в месяц"}
+  - {id: deflection, group: ops, unit: share, p: 0.05, b: 0.15, o: 0.25, en: "Tickets resolved by AI without a human (at peak)", ru: "Доля обращений, закрытых AI без человека (на пике)"}
+  - {id: cost_per_ticket, group: ops, unit: USD, p: 7, b: 7, o: 7, en: "Human cost per ticket", ru: "Стоимость обработки обращения человеком"}
+  - {id: ai_cost_per_ticket, group: ops, unit: USD, p: 0.6, b: 0.4, o: 0.25, en: "AI cost per resolved ticket at today's prices", ru: "Стоимость обращения, закрытого AI, по текущим ценам"}
+  # cost
+  - {id: infra_one_time, group: cost, unit: USD, p: 25000, b: 25000, o: 25000, en: "Infrastructure one-time (gateway, sandbox)", ru: "Инфраструктура, разово (шлюз, песочница)"}
+  - {id: infra_monthly, group: cost, unit: "USD/month", p: 3000, b: 3000, o: 3000, en: "Infrastructure monthly", ru: "Инфраструктура, ежемесячно"}
+  - {id: implementation, group: cost, unit: USD, p: 60000, b: 60000, o: 60000, en: "Implementation (setup, integration), spread over months 1-3", ru: "Внедрение (настройка, интеграции), месяцы 1-3"}
+  - {id: training_per_engineer, group: cost, unit: USD, p: 800, b: 800, o: 800, en: "Training per engineer, months 1-2", ru: "Обучение на инженера, месяцы 1-2"}
+  - {id: evals_observability, group: cost, unit: "USD/month", p: 2500, b: 2500, o: 2500, en: "Evals and observability", ru: "Evals и наблюдаемость"}
+  - {id: security_one_time, group: cost, unit: USD, p: 15000, b: 15000, o: 15000, en: "Security and compliance review, one-time", ru: "Проверка безопасности и соответствия, разово"}
+  - {id: security_monthly, group: cost, unit: "USD/month", p: 1000, b: 1000, o: 1000, en: "Security and compliance, monthly", ru: "Безопасность и соответствие, ежемесячно"}
+  - {id: ops_fte, group: cost, unit: FTE, p: 0.5, b: 0.5, o: 0.5, en: "People to run the AI platform", ru: "Люди на сопровождение AI-платформы"}
+  # side effects
+  - {id: maint_days_y1, group: side, unit: "days/year per dev-month", p: 10, b: 10, o: 10, en: "Maintenance per dev-month of output, first year", ru: "Сопровождение на месяц разработки, первый год", note: "Shore, May 2026: crowd estimate 10 days in year one, 5 after"}
+  - {id: maint_days_later, group: side, unit: "days/year per dev-month", p: 5, b: 5, o: 5, en: "Maintenance per dev-month of output, later years", ru: "Сопровождение на месяц разработки, последующие годы"}
+  - {id: workdays_per_month, group: side, unit: days, p: 21, b: 21, o: 21, en: "Working days per month", ru: "Рабочих дней в месяце"}
+  - {id: maint_tax, group: side, unit: share, p: 0.3, b: 0.05, o: -0.05, en: "Extra maintenance of AI-assisted output vs usual (maintenance tax)", ru: "Доп. сопровождение кода, сделанного с AI, к обычному (налог на сопровождение)", note: "Negative = AI makes code cheaper to maintain"}
+  - {id: incident_cost_delta, group: side, unit: "USD/month", p: 5000, b: 2000, o: 0, en: "Extra incident and rework cost at peak adoption", ru: "Доп. стоимость инцидентов и переделок на пике охвата", note: "DORA 2024/2025: AI adoption linked to lower delivery stability"}
+  - {id: extra_leavers, group: side, unit: "people/year", p: 1.5, b: 0.5, o: 0, en: "Extra attrition (burnout)", ru: "Доп. уходы людей (выгорание)"}
+  - {id: replacement_cost, group: side, unit: USD, p: 40000, b: 40000, o: 40000, en: "Cost to replace one engineer", ru: "Стоимость замены инженера"}

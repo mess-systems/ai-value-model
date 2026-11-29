@@ -1,0 +1,7 @@
+Date,Metric,Input ID,Method,Model value (Base),Measured,Measured / model - 1,Source,Decision / model update
+2027-04-30,Speed multiplier on affected work,speedup,"Randomized within-subject trial: estimate first, then random AI / no-AI assignment, 8 weeks, 120 tasks, analysed with a statistician",1.4,1.18,-0.157143,Trial report (internal),"Lower than Base 1.4: move Base to 1.2, keep range; re-run Sensitivity"
+2027-04-30,"Token spend per active engineer, USD/month",tokens_per_user,AI gateway usage export divided by active users; look at the top 10% separately,500,640,0.28,Gateway billing export,Above Base: check top users and agent loops before changing the model
+2027-04-30,Tickets resolved by AI without a human,deflection,Support system: tickets closed by assistant and not reopened within 7 days,0.15,0.11,-0.266667,Support system report,"Below Base: keep Base, review in 3 months"
+2027-04-30,Peak adoption,adoption_max,Share of engineers with at least 8 active days in the month,0.8,0.72,-0.1,Gateway usage export,"Close to Base, no change"
+2027-04-30,"Extra incident and rework cost, USD/month",incident_cost_delta,"Change failure rate and incident hours vs 6 months before rollout, valued at cost per engineer",2000,3500,0.75,"Incident log, DORA metrics",Above Base: raise Base to 3500
+2027-06-30,Maintenance tax,maint_tax,"Value-add percentage tracked twice a week by managers, plus churn on value-add vs maintenance commits",0.05,0.12,1.4,Monthly value-add review,Trend needs 3-6 months; do not change the model yet
