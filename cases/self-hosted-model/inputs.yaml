@@ -1,0 +1,90 @@
+# EXAMPLE DATA for fictional mess.systems. All costs in USD.
+# A single value is shared. p / b / o are pessimistic / base / optimistic.
+# Keep ids stable when substituting private figures.
+inputs:
+  Model:
+    discount: {label: Annual discount rate, unit: share, origin: example, value: 0.12}
+    ramp: {label: Months to full adoption, unit: months, origin: assumption, p: 9, b: 6, o: 4, note: Track monthly eligible tasks actually routed to AI.}
+    conversion: {label: Freed time put to use, unit: share, origin: assumption, p: 0.30, b: 0.60, o: 0.70, note: Compare extra paid output or avoided overtime with hours released.}
+    setup: {label: Launch and integration, unit: USD once, origin: example, value: 9000}
+    gateway: {label: Gateway, unit: USD/month, origin: example, value: 100}
+    evals: {label: Quality evaluations, unit: USD/month, origin: example, value: 300}
+    security: {label: Security review, unit: USD/month, origin: example, value: 200}
+    people: {label: Staff running the service, unit: USD/month, origin: example, value: 1500}
+    route: {label: Hard tasks routed to API in hybrid, unit: share, origin: assumption, value: 0.20, note: Log the fraction routed before inference by work type.}
+  Schedule:
+    days: {label: Workdays per month, unit: days, origin: example, value: 20}
+    hours: {label: Hours per workday, unit: hours, origin: example, value: 8}
+    always: {label: "Schedule (0 work hours, 1 always on)", unit: switch, origin: example, value: 0}
+    copies: {label: Minimum GPUs when hosting, unit: GPUs, origin: example, value: 1}
+    headroom: {label: Reserved capacity, unit: reserve, origin: assumption, value: 0.25, note: Replay a busy hour and raise reserve until latency targets hold.}
+  OCC-4B on one A100:
+    short:
+      label: Short prompt (~2K input tokens)
+      unit: output tokens/s
+      value: 937
+      origin: measured
+      source: &test https://mess.systems/ru/blog/occ-4b-local-subagent-2026/#a100
+      note: 16 parallel requests, 300 tokens each. First token p95 2.3 s.
+    long:
+      label: Long prompt (~16K input tokens)
+      unit: output tokens/s
+      value: 256
+      origin: measured
+      source: *test
+      note: 16 parallel requests, 300 tokens each. First token p95 14.6 s.
+  Public price references:
+    gpu:
+      label: Lambda NVIDIA A100 SXM 40 GB
+      unit: USD/GPU-hour
+      value: 1.99
+      origin: public_price
+      source: https://lambda.com/pricing
+      checked: 2026-12-30
+      note: Instances, 1×. Excludes taxes.
+    api_in:
+      label: OpenAI GPT-6 Luna input
+      unit: USD/1M tokens
+      value: 0.10
+      origin: public_price
+      source: &api https://developers.openai.com/api/docs/pricing
+      checked: 2026-12-30
+      note: Standard, short context, uncached text.
+    api_out:
+      label: OpenAI GPT-6 Luna output
+      unit: USD/1M tokens
+      value: 0.50
+      origin: public_price
+      source: *api
+      checked: 2026-12-30
+      note: Standard, short context, text.
+  Support:
+    support_volume: {label: Support requests, unit: tasks/month, origin: example, value: 6000}
+    support_in: {label: Prompt length, unit: input tokens, origin: example, value: 16000}
+    support_out: {label: Answer length, unit: output tokens, origin: example, value: 300}
+    support_peak: {label: Daily requests in peak hour, unit: share, origin: example, value: 0.20}
+    support_auto: {label: Completed without a person, unit: share, origin: assumption, p: 0.25, b: 0.45, o: 0.60, note: Count tickets resolved without handover or reopening.}
+    support_manual: {label: Full manual handling, unit: USD/task, origin: example, value: 3}
+    support_check: {label: Extra review before handover, unit: USD/check, origin: example, value: 0.75}
+    support_error: {label: Error among unattended tasks, unit: share, origin: assumption, p: 0.02, b: 0.01, o: 0.005, note: Audit a random sample of unattended tickets.}
+    support_loss: {label: Remediation per error, unit: USD/error, origin: example, value: 20}
+  Document extraction:
+    docs_volume: {label: Documents, unit: tasks/month, origin: example, value: 3000}
+    docs_in: {label: Prompt length, unit: input tokens, origin: example, value: 16000}
+    docs_out: {label: JSON answer length, unit: output tokens, origin: measured, value: 220, source: *test, note: Approximate mean for instruct extraction on synthetic documents.}
+    docs_peak: {label: Daily requests in peak hour, unit: share, origin: example, value: 0.15}
+    docs_auto: {label: Completed without a person, unit: share, origin: assumption, p: 0.40, b: 0.60, o: 0.75, note: Count documents posted without manual edits or sign-off.}
+    docs_manual: {label: Full manual handling, unit: USD/task, origin: example, value: 4}
+    docs_check: {label: Extra review before handover, unit: USD/check, origin: example, value: 1}
+    docs_error: {label: Error among unattended tasks, unit: share, origin: assumption, p: 0.02, b: 0.01, o: 0.005, note: Compare posted fields against source documents on a blind sample.}
+    docs_loss: {label: Remediation per error, unit: USD/error, origin: example, value: 30}
+  Employee requests:
+    staff_volume: {label: Everyday requests, unit: tasks/month, origin: example, value: 11000}
+    staff_in: {label: Prompt length, unit: input tokens, origin: example, value: 2000}
+    staff_out: {label: Answer length, unit: output tokens, origin: example, value: 300}
+    staff_peak: {label: Daily requests in peak hour, unit: share, origin: example, value: 0.25}
+    staff_auto: {label: Completed without a person, unit: share, origin: assumption, p: 0.20, b: 0.35, o: 0.50, note: Sample requests completed without staff intervention.}
+    staff_manual: {label: Full manual handling, unit: USD/task, origin: example, value: 1.50}
+    staff_check: {label: Extra review before handover, unit: USD/check, origin: example, value: 0.40}
+    staff_error: {label: Error among unattended tasks, unit: share, origin: assumption, p: 0.02, b: 0.01, o: 0.005, note: Audit a random sample against the requested outcome.}
+    staff_loss: {label: Remediation per error, unit: USD/error, origin: example, value: 5}
