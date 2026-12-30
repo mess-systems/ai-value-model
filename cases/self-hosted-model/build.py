@@ -8,7 +8,7 @@ import tempfile
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter as col
 
-from economics import MONTHS, OPTIONS, crossover, load, run, vary, workload
+from economics import MONTHS, OPTIONS, TASKS, crossover, load, pilot_threshold, run, vary, workload
 from workbook import CASH, FIRST, METRICS, RESULT, SC_COL, SENS, WORK, create
 
 HERE = Path(__file__).resolve().parent
@@ -86,7 +86,33 @@ def verify(path, scenarios):
                 check("Fleet", f"{c}{28+j+3*k}", value)
                 if j == 2:
                     check("Results", f"C{RESULT[s]+13+k}", value)
+        if s == "b":
+            rent = hours[int(p["always"])] * p["gpu"]
+            # Independently compute whole-task intervals for successive fleets.
+            previous = 0
+            for r in range(40, 43):
+                size = p["copies"] + r - 40
+                maximum = math.floor(size*w["volume"]/w["demand"]) if w["demand"] else None
+                check("Fleet", f"B{r}", size)
+                check("Fleet", f"C{r}", maximum if maximum is not None else "n.a.")
+                for letter, spend in [("D", w["api"]), ("E", w["api"]*ramped/sum(discount))]:
+                    start = None
+                    if maximum and spend:
+                        start = max(previous + 1, math.floor(size*rent*w["volume"]/spend) + 1)
+                    check("Fleet", f"{letter}{r}", start if start and start <= maximum else "None")
+                previous = maximum
         print(s, "NPV:", *(f"{value:.2f}" for value in npvs))
+    base = scenarios["b"]
+    zero = run(vary(base, "auto", 0), "API")["npv"]
+    factor = pilot_threshold(base)
+    check("Sensitivity", "C24", zero)
+    check("Sensitivity", "C25", run(base, "API")["npv"] - zero)
+    check("Sensitivity", "C26", factor if factor is not None else "None")
+    check("Results", "F64", factor if factor is not None else "None")
+    for letter, task in zip("CDE", TASKS):
+        rate = base[task + "_auto"]
+        check("Results", letter+"63", rate)
+        check("Results", letter+"64", rate*factor if factor is not None else "None")
     for r, (lever, factor) in enumerate(SENS, 8):
         for i, option in enumerate(OPTIONS, 4):
             expected = run(vary(scenarios["b"], lever, factor), option)["npv"]

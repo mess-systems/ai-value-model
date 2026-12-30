@@ -128,3 +128,17 @@ def vary(p, lever, factor):
         if key == lever or key.endswith("_" + lever) or (lever == "api" and key.startswith("api_")):
             changed[key] = min(1, value * factor) if lever in ("auto", "conversion") else value * factor
     return changed
+
+
+def pilot_threshold(p):
+    """Common multiplier of unattended rates at zero API NPV, if feasible.
+
+    At a fixed mix NPV is linear in the multiplier until one of the rates
+    reaches 100%. Beyond that, the three rates cannot scale proportionally.
+    """
+    zero = run(vary(p, "auto", 0), "API")["npv"]
+    slope = run(p, "API")["npv"] - zero
+    largest = max(p[task + "_auto"] for task in TASKS)
+    if slope <= 0 or -zero * largest > slope:
+        return None
+    return -zero / slope

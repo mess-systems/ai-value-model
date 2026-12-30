@@ -180,6 +180,7 @@ def work(wb, refs):
                     delta = f"(MIN(1,{auto}*Sensitivity!C{row})-{auto})"
                     net = f"({t['manual']}*{p['conversion']}+{t['check']}-{t['error']}*{t['loss']})"
                     rows.append((f"Monthly change at {factor:.0%} of share", CENTS, f"{v}*{delta}*{net}"))
+                rows.append(("Reviews with no unattended tasks", CENTS, f"{v}*{t['check']}"))
             for offset, (label, fmt, formula) in enumerate(rows):
                 r = first + offset
                 if i == 3:
@@ -234,8 +235,24 @@ def fleet(wb, refs):
             if i == 3:
                 put(ws, r, 2, label, fill=fill)
             put(ws, r, i, "=" + formula, fmt, fill, bool(fill))
-    put(ws, 35, 2, "Above is strict. Another GPU increases rent in steps. Each additional fleet size has its own interval.")
-    put(ws, 36, 2, "None means even a full fleet cannot beat the API at this mix. Zero total volume has no defined mix.")
+    put(ws, 35, 2, "Each GPU adds the same capacity and rent. An unreachable NPV threshold stays out of reach at any size.")
+    put(ws, 36, 2, "None means no win at this mix. With no tasks the mix is undefined.")
+
+    # Scale before rounding. A fleet larger than the minimum starts only
+    # after the previous fleet fills, even when the GPU price is very low.
+    band(ws, 38, "Base case at selected hours, whole tasks per month", 5)
+    header(ws, 39, ["GPUs in service", "Maximum tasks", "First lower bill", "First higher NPV"])
+    copies = refs["b"]["copies"]
+    for r in range(40, 43):
+        put(ws, r, 2, f"={copies}" if r == 40 else f"=B{r-1}+1", COUNT)
+        put(ws, r, 3, f'=IF(COUNT(D$27),INT(D$27*B{r}/{copies}),"n.a.")', COUNT)
+        first = "1" if r == 40 else f"C{r-1}+1"
+        for i, lower in [(4, "D$30"), (5, "D$33")]:
+            # The lower bound is exclusive. Reject an empty integer interval.
+            start = f"MAX({first},INT({lower}*B{r}/{copies})+1)"
+            put(ws, r, i, f'=IF(COUNT({lower},C{r})=2,IF({start}<=C{r},{start},"None"),"None")', COUNT)
+    put(ws, 44, 2, "Compare GPU with API through the maximum in each row. Monthly bills assume full adoption.")
+    put(ws, 45, 2, "NPV includes the adoption ramp. The fleet is paid from month one.")
 
 
 def cash_flow(wb, refs):
@@ -326,12 +343,22 @@ def results(ws, refs):
             put(ws, j, 2, label, bold=j == first + 10)
             put(ws, j, 3, f'=IF(Inputs!$K$5="OK",{formula},"Check inputs")', fmt, bold=j == first + 10)
     put(ws, 58, 2, "Per-task cost includes residual manual work, checks and error losses at full adoption. Launch is in NPV.")
-    put(ws, 59, 2, "Thresholds hold the task mix fixed. See Fleet for both schedules and Sensitivity for the base case.")
+    put(ws, 59, 2, "See Fleet for both schedules and limits. None means no win for the comparison shown at this mix.")
+    band(ws, 61, "Base API pilot at zero NPV", 6)
+    header(ws, 62, ["Unattended completion", *TASKS.values(), "Scale factor"])
+    put(ws, 63, 2, "Current base rates")
+    put(ws, 64, 2, "Rates at zero API NPV", fill=GREEN, bold=True)
+    put(ws, 64, 6, "=Sensitivity!C26", "0.00%", GREEN, True)
+    for i, a in enumerate("CDE", 3):
+        put(ws, 63, i, f"=Work!{a}{WORK['b']+9}", "0.00%")
+        put(ws, 64, i, f'=IF(COUNT($F64),{a}63*$F64,$F64)', "0.00%", GREEN, True)
+    put(ws, 65, 2, "These rates move together. If the mix or relative rates change, enter actuals on Inputs and compare NPV.")
+    put(ws, 66, 2, "None means no feasible common break-even rate within 0–100%.")
 
 
 def sensitivity(wb, p):
     ws = sheet(wb, "Sensitivity", "Base NPV after changing one driver, USD",
-               [24, 12, 14, 16, 16, 16, 14, 14, 16, 16, 16, 16], "D7")
+               [26, 17, 14, 16, 16, 16, 14, 14, 16, 16, 16, 16], "D7")
     put(ws, 5, 2, "Multipliers apply to all three tasks. Shares stop at 100%. Fleet size adjusts to the new peak.")
     header(ws, 6, ["Driver", "Factor", *OPTIONS, "Local GPUs", "Hybrid GPUs",
                    "Net value before AI bills", "API for all", "Rent per GPU", "Peak GPU units"])
@@ -359,6 +386,17 @@ def sensitivity(wb, p):
             formula = f"(J{r}-{api})*Fleet!D21-Fleet!D22-{rent}*Fleet!D20"
             put(ws, r, i, f'=IF(Inputs!$K$5="OK",{formula},"Check inputs")', MONEY)
     put(ws, 21, 2, "Net value deducts reviews and expected error losses from realised time savings, before overhead and inference.")
+
+    band(ws, 23, "Base API pilot at the current volume and mix", 7)
+    put(ws, 24, 2, "NPV at 0% unattended")
+    put(ws, 24, 3, f"=-Fleet!D22-(Work!F{w+17}+Work!F{w+14})*Fleet!D21", MONEY)
+    put(ws, 25, 2, "Gain at base rates")
+    put(ws, 25, 3, '=IF(Inputs!$K$5="OK",E7-C24,"Check inputs")', MONEY)
+    put(ws, 26, 2, "Break-even factor", fill=GREEN, bold=True)
+    feasible = f"AND(C25>0,-C24*MAX(Work!C{w+9}:E{w+9})<=C25)"
+    put(ws, 26, 3, f'=IF(Inputs!$K$5<>"OK","Check inputs",IF({feasible},-C24/C25,"None"))',
+        "0.00%", GREEN, True)
+    put(ws, 27, 2, "At zero unattended tasks every task requires review. Each rate scales by the same factor until one reaches 100%.")
 
 
 def create(groups, path, private):

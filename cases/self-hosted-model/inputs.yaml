@@ -29,10 +29,10 @@ inputs:
     long:
       label: Long prompt (~16K input tokens)
       unit: output tokens/s
-      value: 256
+      value: 212
       origin: measured
       source: *test
-      note: 16 parallel requests, 300 tokens each. First token p95 14.6 s.
+      note: 8 parallel requests, 300 tokens each. First token p95 8.2 s meets the 10 s agent target.
   Public price references:
     gpu:
       label: Lambda NVIDIA A100 SXM 40 GB
