@@ -19,6 +19,8 @@ The methodology (how to count, where to start, formulas, a worked example and so
 
 Type numbers only into the yellow cells on `Inputs`; everything else recalculates.
 
+[Office work on a rented GPU or through an API](cases/self-hosted-model/README.md) compares four options using measured OCC-4B throughput.
+
 ## What the model covers
 
 - Costs: tokens, licences, infrastructure, implementation, training, evals and observability, security, platform operation, the rollout dip.
